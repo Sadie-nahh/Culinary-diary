@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Bảng màu chính */
+  --color-dusty-rose: #E08A99;
+  --color-sage-green: #7F9778;
+  --color-coffee-brown: #6F4E37; /* Nâu đậm */
+  --color-sky-blue: #8ECAE6; /* Xanh dương dịu */
+  --color-warm-cream: #FAF7F5;
+  --color-soft-pink: #FDF0F2;
+  --color-text-main: #3D2C2C;
+  --color-text-sub: #8C7373;
+  --color-muted-sub: #5C4D4D;
+  --color-dark-brown: #8B4513;
+
+  /* Bóng đổ nhiều lớp */
+  --shadow-premium: 0 10px 40px -10px rgba(61, 44, 44, 0.08), 0 2px 10px -2px rgba(61, 44, 44, 0.04);
+  --shadow-rose-lg: 0 20px 40px -12px rgba(224, 138, 153, 0.25);
+  --shadow-sage-lg: 0 20px 40px -12px rgba(127, 151, 120, 0.25);
+  --shadow-brown-lg: 0 20px 40px -12px rgba(111, 78, 55, 0.2);
+  --shadow-blue-lg: 0 20px 40px -12px rgba(142, 202, 230, 0.25);
+  --shadow-inner-soft: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  --shadow-card: 0 8px 30px rgba(61, 44, 44, 0.06);
+  --shadow-card-hover: 0 20px 50px rgba(61, 44, 44, 0.12);
+
+  /* Bóng đổ có màu */
+  --shadow-pink-soft: 0 10px 30px -5px rgba(224, 138, 153, 0.15);
+  --shadow-green-soft: 0 10px 30px -5px rgba(127, 151, 120, 0.15);
+  --shadow-brown-soft: 0 10px 30px -5px rgba(111, 78, 55, 0.12);
+}
+
+@layer utilities {
+  .press-effect {
+    @apply transition-all active:scale-95 duration-200;
+  }
+  .hover-lift {
+    @apply transition-all hover:-translate-y-1 hover:shadow-card-hover duration-300;
+  }
+  /* Token chữ nhỏ dùng chung cho label form xác thực */
+  .text-xxs {
+    font-size: 0.625rem; /* 10px */
+    line-height: 1rem;
+  }
+  /* Token khoảng cách chữ dùng chung cho label form xác thực */
+  .tracking-auth {
+    letter-spacing: 0.2em;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-warm-cream text-text-main font-sans antialiased transition-colors duration-500;
+  }
+  
+  .dark {
+    --color-warm-cream: #1A1718;
+    --color-bg-main: #141213;
+    --color-text-main: #F4EBEB;
+    --color-text-sub: #A69696;
+    --color-dusty-rose: #D17C8C;
+    --color-sage-green: #6C8266;
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.5);
+    --shadow-card-hover: 0 20px 50px rgba(209, 124, 140, 0.15);
+    --shadow-pink-soft: 0 10px 30px -5px rgba(209, 124, 140, 0.2);
+    --shadow-inner-soft: inset 0 2px 4px 0 rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Tùy chỉnh thanh cuộn */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1C4C4;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8A8A8;
+}
+
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Khóa màu nền Light Mode cho khung */
+.theme-isolated-light,
+[class*="bg-white"] {
+  --color-text-main: #3D2C2C !important;
+  --color-text-sub: #8C7373 !important;
+  --color-dusty-rose: #E08A99 !important;
+  --color-sage-green: #7F9778 !important;
+  --color-warm-cream: #FAF7F5 !important;
+  --color-bg-main: #FAF7F5 !important;
+}
+
+/* Đảm bảo nút bấm giữ nguyên màu sắc */
+.theme-isolated-light .bg-sage-green,
+[class*="bg-white"] .bg-sage-green {
+  background-color: #7F9778 !important;
+  color: white !important;
+}
+
+.theme-isolated-light .bg-dusty-rose,
+[class*="bg-white"] .bg-dusty-rose {
+  background-color: #E08A99 !important;
+  color: white !important;
+}
+
+.theme-isolated-light .text-dusty-rose,
+[class*="bg-white"] .text-dusty-rose {
+  color: #E08A99 !important;
+}
+
+.theme-isolated-light .border-dusty-rose\/10,
+[class*="bg-white"] .border-dusty-rose\/10 {
+  border-color: rgba(224, 138, 153, 0.1) !important;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-150%); }
+  50%, 100% { transform: translateX(150%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(15px, -15px) scale(1.05); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.bg-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  animation: shimmer 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bg-shimmer-subtle {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-shimmer-subtle::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-15px) scale(1.02); }
+}
+
+.animate-float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateX(-150%); }
+  100% { transform: translateX(250%); }
+}
+
+@keyframes hologramPulse {
+  0% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+
+.holo-scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+  height: 100%;
+  width: 50%;
+  animation: scanline 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.holo-glow {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 60%);
+  animation: hologramPulse 8s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
